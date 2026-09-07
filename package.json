@@ -1,0 +1,10 @@
+{
+  "name": "mn-kitchen-prototype",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "node build.mjs --check"
+  }
+}
