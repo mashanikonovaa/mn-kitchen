@@ -7,15 +7,19 @@ scripts.forEach((source, i) => new Script(source, {filename: `script-${i}.js`}))
 const title = 'Прототип MN Kitchen';
 const icon = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23273413'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='19' fill='%23DFEF87'%3Emn%3C/text%3E%3C/svg%3E">`;
 const base = `<style>html,body{margin:0;background:#E0E6D8}@media(min-width:640px){html,body{background:#FFFFFF}}button,input,select,textarea{font:inherit}svg{flex-shrink:0}</style>`;
-const tail = `<script src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js" onload="lucide.createIcons({attrs:{width:20,height:20}})"></script>`;
+const tail = `<script src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js" onload="lucide.createIcons({attrs:{width:20,height:20}})"></script><script async src="https://telegram.org/js/telegram-web-app.js" onload="Telegram.WebApp.ready();Telegram.WebApp.expand()"></script>`;
 const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Неделя еды за 2–3 готовки, список покупок с суммой и блюда из того, что есть дома: прототип MN Kitchen."><meta name="robots" content="noindex,nofollow"><title>${title}</title>${icon}${base}</head><body>${fragment}${tail}</body></html>`;
 // Тот же прототип для публикации как Artifact: без doctype/head, их добавит хостинг.
 const artifact = `<title>${title}</title><meta name="claude:viewport-fit-sides" content="cover">${base}${fragment}${tail}`;
 if (process.argv.includes('--check')) console.log(`Checked ${scripts.length} scripts and required markup.`);
 else {
  await mkdir(new URL('./dist/', import.meta.url), {recursive:true});
+ await mkdir(new URL('./docs/', import.meta.url), {recursive:true});
  await writeFile(new URL('./src/index.html', import.meta.url), html);
  await writeFile(new URL('./dist/index.html', import.meta.url), html);
  await writeFile(new URL('./dist/artifact.html', import.meta.url), artifact);
- console.log(`Built dist/index.html (${Buffer.byteLength(html)} bytes) and dist/artifact.html.`);
+ // docs/ публикует GitHub Pages (ветка main, папка /docs); .nojekyll отключает обработку Jekyll.
+ await writeFile(new URL('./docs/index.html', import.meta.url), html);
+ await writeFile(new URL('./docs/.nojekyll', import.meta.url), '');
+ console.log(`Built dist/index.html (${Buffer.byteLength(html)} bytes), dist/artifact.html and docs/index.html.`);
 }
