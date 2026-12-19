@@ -19,7 +19,7 @@ desc = re.search(r'<meta name="description" content="(.*?)">', bm).group(1)
 html = f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow"><title>{title}</title>{icon}{base}</head><body>{page}{tail}</body></html>'
 artifact = f'<title>{title}</title><meta name="claude:viewport-fit-sides" content="cover">{base}{frag}{tail}'
 (root/'dist').mkdir(exist_ok=True); (root/'docs').mkdir(exist_ok=True)
-for d in ['dist', 'docs']: shutil.copytree(root/'src/fonts', root/d/'fonts', dirs_exist_ok=True)
+for d in ['dist', 'docs']: shutil.copytree(root/'src/fonts', root/d/'fonts', dirs_exist_ok=True, copy_function=shutil.copyfile)
 for p in ['src/index.html','dist/index.html','docs/index.html']: (root/p).write_text(html, encoding='utf-8')
 (root/'dist/artifact.html').write_text(artifact, encoding='utf-8')
 (root/'docs/.nojekyll').write_text('', encoding='utf-8')
