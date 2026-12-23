@@ -8,6 +8,9 @@ def const(name):
     m = re.search(r"const %s = (`|')(.*?)\1;" % name, bm, re.S); return m.group(2)
 icons = (root/'src/vendor/icons.js').read_text(encoding='utf-8')
 fonts = (root/'src/vendor/fonts.css').read_text(encoding='utf-8')
+slot = '/*PANTRY*/'
+assert frag.count(slot) == 1, 'Нет места под pantry.js'
+frag = frag.replace(slot, (root/'src/pantry.js').read_text(encoding='utf-8'))
 known = set(re.search(r'const iconAndAliases = \{ (.*?) \};', icons).group(1).split(', '))
 used = {a or b for a, b in re.findall(r'data-lucide="([a-z0-9-]+)"|\bicon\(\'([a-z0-9-]+)\'\)', frag)}
 missing = {n for n in used if ''.join(p.capitalize() for p in n.split('-')) not in known}

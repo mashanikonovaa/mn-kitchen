@@ -1,6 +1,9 @@
 import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
 import { Script } from 'node:vm';
-const fragment = await readFile(new URL('./src/prototype.html', import.meta.url), 'utf8');
+const source = await readFile(new URL('./src/prototype.html', import.meta.url), 'utf8');
+if (source.split('/*PANTRY*/').length !== 2) throw new Error('No slot for pantry.js');
+const pantry = await readFile(new URL('./src/pantry.js', import.meta.url), 'utf8');
+const fragment = source.replace('/*PANTRY*/', () => pantry);
 if (!fragment.includes('id="mn-kitchen-v3"') || fragment.includes('__MN_ATLAS__')) throw new Error('Incomplete prototype');
 const scripts = [...fragment.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 scripts.forEach((source, i) => new Script(source, {filename: `script-${i}.js`}));
