@@ -29,11 +29,9 @@ else {
  await mkdir(new URL('./dist/', import.meta.url), {recursive:true});
  await mkdir(new URL('./docs/', import.meta.url), {recursive:true});
  for (const dir of ['dist', 'docs']) await cp(new URL('./src/fonts/', import.meta.url), new URL(`./${dir}/fonts/`, import.meta.url), {recursive:true});
- await writeFile(new URL('./src/index.html', import.meta.url), html);
  await writeFile(new URL('./dist/index.html', import.meta.url), html);
  await writeFile(new URL('./dist/artifact.html', import.meta.url), artifact);
- // docs/ публикует GitHub Pages (ветка main, папка /docs); .nojekyll отключает обработку Jekyll.
- await writeFile(new URL('./docs/index.html', import.meta.url), html);
+ // docs/ публикует GitHub Pages (ветка main, папка /docs), docs/index.html собирает recipes/build_app.py --release: он подставляет рецепты в dist/index.html; .nojekyll отключает обработку Jekyll.
  await writeFile(new URL('./docs/.nojekyll', import.meta.url), '');
- console.log(`Built dist/index.html (${Buffer.byteLength(html)} bytes), dist/artifact.html and docs/index.html.`);
+ console.log(`Built dist/index.html (${Buffer.byteLength(html)} bytes), dist/artifact.html.`);
 }
