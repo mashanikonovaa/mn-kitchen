@@ -6,7 +6,7 @@ const clean=x=>plain(M.clean(x,known));
 
 // Обычная неделя возвращается без потерь.
 const week={v:1,profile:{portions:3,dislikes:['cheese'],dislikeOther:['грибы'],liked:['001-a'],skipped:[],meals:['Обед'],cookDays:[3,0],confirmed:true},configured:true,week:'2026-12-24',ownAt:5,
- cooks:[{id:1,rid:'001-a',portions:6,day:3,meal:'Обед',also:'Ужин',eat:[3,4]},{id:7,rid:'002-b',portions:2,day:null,meal:null}],basket:[1,7],bought:['egg'],needBase:['flour'],have:{feta:200},pack:180,extra:50,packSizes:{feta:180},pantry:{egg:3,cheese:null},absent:['flour'],theme:'dark',remind:5,plan:'quarter'};
+ cooks:[{id:1,rid:'001-a',portions:6,day:3,meal:'Обед',also:'Ужин',eat:[3,4]},{id:3,rid:'002-b',portions:2,day:4,meal:'Завтрак',solo:true,eat:[4]},{id:7,rid:'002-b',portions:2,day:null,meal:null}],fav:['002-b'],basket:[1,7],bought:['egg'],needBase:['flour'],have:{feta:200},pack:180,extra:50,packSizes:{feta:180},pantry:{egg:3,cheese:null},absent:['flour'],theme:'dark',remind:5,plan:'quarter'};
 const {v,...same}=week;
 ok('неделя сохраняется целиком',clean(JSON.parse(JSON.stringify(week))),same);
 
@@ -19,6 +19,7 @@ const junk=clean({v:1,profile:{portions:99,cookDays:[0,9,'1',0],meals:['Обед
  cooks:[null,{id:1,rid:5},{id:2,rid:'999-x',day:1,meal:'Обед',eat:[1]},{id:2,rid:'001-a'},{id:3,rid:'001-a',day:1,meal:'Обед',eat:[]},{id:4,rid:'001-a',day:9,meal:'Обед',eat:[1]},{id:'5',rid:'001-a'}],basket:[2,3,77],bought:['egg','нет'],have:{egg:'2',feta:-1,flour:10,нет:5}});
 ok('настройки по одной',[junk.profile.portions,junk.profile.cookDays,junk.profile.meals,junk.profile.liked,junk.profile.dislikes,junk.profile.dislikeOther],[2,[0],['Обед'],['001-a'],['egg'],['лук']]);
 ok('блюдо, которого нет, остаётся: его заменит приложение',junk.cooks.map(c=>[c.id,c.rid]),[[2,'999-x']]);
+ok('избранное: только известные, без повторов',[clean({v:1,fav:['001-a','999-x','001-a',5]}).fav,clean({v:1}).fav],[['001-a'],[]]);
 ok('покупки только известные',[junk.basket,junk.bought,junk.have],[[2],['egg'],{flour:10}]);
 ok('аллергии только с телефона',[clean({v:1,profile:{allergies:['Молоко'],goals:['iron']}}).profile.allergies,M.own({at:3,allergies:['Молоко','x'],goals:['gut']},known),M.own(null,known)],[undefined,{at:3,allergies:['Молоко'],goals:['gut']},{at:0,allergies:[],goals:[]}]);
 

@@ -16,12 +16,12 @@ const MNMemory=(()=>{
   const meals=uniq(p.meals,m=>mealTypes.includes(m)),cookDays=uniq(p.cookDays,isDay);
   const cooks=list(raw.cooks).slice(0,60).map(obj).filter(c=>typeof c.rid==='string'&&int(c.id,1,1e9,0)&&!ids.has(c.id)&&ids.add(c.id)).map(c=>{
    const out={id:c.id,rid:c.rid,portions:num(c.portions,1,100,2),day:isDay(c.day)?c.day:null,meal:one(c.meal,mealTypes,null)},eat=uniq(c.eat,isDay);
-   if(mealTypes.includes(c.also))out.also=c.also;
+   if(mealTypes.includes(c.also))out.also=c.also;if(c.solo===true)out.solo=true;
    return eat.length&&out.meal&&out.day!==null?{...out,eat}:c.eat?null:out;}).filter(Boolean);
   return {
    profile:{portions:int(p.portions,1,4,2),dislikes:uniq(p.dislikes,known.pantry),dislikeOther:uniq(p.dislikeOther,x=>typeof x==='string'&&x.length<=60).slice(0,30),
     liked:uniq(p.liked,known.recipe),skipped:uniq(p.skipped,known.recipe),meals:meals.length?meals:['Обед','Ужин'],cookDays:cookDays.length?cookDays:[0,3],confirmed:p.confirmed===true},
-   configured:raw.configured===true,week:isWeek(raw.week)?raw.week:null,ownAt:num(raw.ownAt,0,1e15,0),cooks,
+   configured:raw.configured===true,week:isWeek(raw.week)?raw.week:null,ownAt:num(raw.ownAt,0,1e15,0),cooks,fav:uniq(raw.fav,known.recipe),
    basket:new Set(uniq(raw.basket,id=>cooks.some(c=>c.id===id))),bought:new Set(uniq(raw.bought,known.food)),needBase:new Set(uniq(raw.needBase,known.food)),
    have:pick(raw.have,amount(1e6)),pack:num(raw.pack,1,5000,200),extra:num(raw.extra,0,5000,0),packSizes:pick(raw.packSizes,(id,q)=>known.food(id)&&num(q,1,5000,null)!==null),
    pantry:pick(raw.pantry,(id,q)=>known.pantry(id)&&(q===null||num(q,0,1e6,null)!==null)),absent:uniq(raw.absent,known.pantry),
