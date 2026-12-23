@@ -8,7 +8,7 @@ def const(name):
     m = re.search(r"const %s = (`|')(.*?)\1;" % name, bm, re.S); return m.group(2)
 icons = (root/'src/vendor/icons.js').read_text(encoding='utf-8')
 fonts = (root/'src/vendor/fonts.css').read_text(encoding='utf-8')
-for name in ['pantry', 'memory']:
+for name in ['pantry', 'memory', 'week']:
     slot = f'/*{name.upper()}*/'
     assert frag.count(slot) == 1, f'Нет места под {name}.js'
     frag = frag.replace(slot, (root/f'src/{name}.js').read_text(encoding='utf-8'))

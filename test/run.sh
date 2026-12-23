@@ -3,6 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 cat ../src/pantry.js pantry.test.js | osascript -l JavaScript - || exit 1
 cat ../src/memory.js memory.test.js | osascript -l JavaScript - || exit 1
+cat ../src/week.js week.test.js | osascript -l JavaScript - || exit 1
 osascript -l JavaScript - "$PWD/../src/prototype.html" <<'JS'
 function run([path]){
  ObjC.import('Foundation');
