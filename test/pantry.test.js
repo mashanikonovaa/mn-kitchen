@@ -82,4 +82,6 @@ ok('основы: яйца не жарим в пасту',/pasta\([^)]*egg/.test
 ok('основы: из лука ничего',b('лук'),'');
 ok('основы: без яиц при аллергии',/omelet|shakshuka|syrniki|pancakes|fritters/.test(b('яйца, помидоры, творог, молоко, кабачок',{blocked:id=>MNPantry.allergens(id).includes('Яйца')}))+'','false');
 ok('основы: без муки при глютене',/syrniki|pancakes|fritters/.test(b('яйца, творог, молоко, кабачок',{blocked:id=>MNPantry.allergens(id).includes('Глютен')}))+'','false');
+// Замены в рецептах пишем названиями из словаря: каждое должно узнавать само себя.
+ok('названия словаря понятны холодильнику',Object.entries(MNPantry.dict).filter(([id,p])=>!(id in MNPantry.read(p.name).found)).map(([id])=>id).join(),'');
 `${fails.join('\n')}${fails.length?'\n':''}${n-bad} из ${n} проверок прошли`;
