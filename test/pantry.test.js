@@ -71,6 +71,9 @@ ok('замена из рецепта текстом',run('яйца, тофу',{s
 ok('длинный рецепт не лезет вперёд',run(five).buy.concat(run(five).ready).some(m=>m.r.id==='long')+'','false');
 const few=MNPantry.match(R,{pantry:{egg:null,feta:20},flex:{},...base});
 ok('феты мало — докупить остаток',few.buy.map(m=>m.missing.map(x=>x.id+':'+x.q+':'+x.part)).join(),'feta:30:true');
+const open=MNPantry.match(R.map(r=>({...r,items:r.items.map(([id])=>[id])})),{pantry:{egg:2,feta:20},flex:{},...base});
+ok('без граммовок: есть дома — значит есть',open.ready.map(line).join('|'),'short 2/2 купить: замена: без:');
+ok('без граммовок: количество не показываем',open.far.concat(open.buy).flatMap(m=>m.missing).every(x=>!x.q)+'','true');
 const b=(t,o={})=>{const p=MNPantry.read(t);return MNPantry.basics({pantry:p.found,absent:p.absent,...o}).map(x=>x.id+'('+x.picks.join('+')+')').join(' ');};
 ok('основы: яйца и шпинат',b('яйца, шпинат, сыр').includes('omelet(')+'','true');
 ok('основы: один сыр, а не два',MNPantry.basics({pantry:{egg:null,feta:null,cheese:null,spinach:null}}).find(x=>x.id==='omelet').picks.filter(x=>['feta','cheese'].includes(x)).length+'','1');

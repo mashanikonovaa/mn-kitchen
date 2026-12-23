@@ -208,6 +208,7 @@ water|Вода|base||вода= воды= воду=`;
  const altIds=text=>cache[text]??=Object.keys(read(text).found);
 
  // Что из рецепта есть дома, чем заменить, без чего обойтись и что докупить.
+ // Без доступа граммовок нет (q не задано): продукт просто есть или его нет.
  function check(r,{pantry,absent=[],flex={},factor=1,isBase=()=>false,blocked=()=>false}){
   const out={r,have:[],own:{},swap:[],skip:[],missing:[],total:0},rule=flex[r.id]||{};
   r.items.forEach(([id,q])=>{
@@ -217,7 +218,7 @@ water|Вода|base||вода= воды= воду=`;
    out.total++;
    const own=gone?null:hasKind(pantry,id),left=own?pantry[own]:null;
    if(own)out.own[id]=own;
-   if(own&&(left===null||left>=need*.8)){out.have.push(id);return;}
+   if(own&&(left===null||!(left<need*.8))){out.have.push(id);return;}
    const by=[...(swaps[id]||[]),...altIds(rule[id]?.alt||'')].find(k=>k!==id&&!blocked(k)&&!absent.includes(k)&&(k in pantry||isBase(k)));
    if(by){out.swap.push({id,by});return;}
    if(rule[id]?.opt){out.skip.push(id);return;}
