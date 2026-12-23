@@ -123,10 +123,124 @@ vegoil|Растительное масло|base||масло= масла= мас�
 flour|Мука|base|Глютен|мука= муки= муку=;пшеничн+мук
 powder|Разрыхлитель|base||разрыхлител сода= соды= соду=
 starch|Крахмал|base||крахмал;кукурузн+крахмал картофельн+крахмал
-water|Вода|base||вода= воды= воду=`;
+water|Вода|base||вода= воды= воду=
+heavycream|Сливки 33%||Молоко|
+orangedressing|Апельсиновая заправка||Молоко|
+orangecaramel|Апельсиновая карамель||Молоко|
+basil|Базилик|||
+balsamcream|Бальзамический крем|||
+sweetpotato|Батат|||батат
+whitewine|Белое вино|||
+whitechoc|Белый шоколад||Молоко,Соя|
+brioche|Бриошь||Глютен,Молоко,Яйца|
+lingonberry|Брусника|||
+brothcube|Бульонный кубик||Глютен|
+turkeyham|Ветчина из индейки||Соя|
+cherry|Вишня|||
+puffedrice|Воздушный рис|||
+worcester|Вустерский соус||Рыба,Глютен|
+driedtomato|Вяленые томаты|||
+sparkling|Газированная вода|||
+beefmince|Говяжий фарш|||;говяж+фарш
+blueberry|Голубика|||
+cannedsalmon|Горбуша в банке||Рыба|
+cookedchicken|Готовая курица|||
+pomegranate|Гранат|||
+walnuts|Грецкие орехи||Орехи|
+gin|Джин|||
+gelatin|Желатин|||желатин
+vegmix|Замороженная овощная смесь|||
+vinaigrette|Заправка винегрет|||
+springonion|Зелёный лук|||
+raisins|Изюм|||
+figs|Инжир|||
+cannelloni|Каннеллони||Глютен,Яйца|
+capers|Каперсы|||каперс
+cashew|Кешью||Орехи|
+kiwi|Киви|||
+cilantro|Кинза|||
+maple|Кленовый сироп|||
+strawberry|Клубника|||
+cranberrydrink|Клюквенный морс|||
+coconutflakes|Кокосовая стружка|||
+coconutoil|Кокосовое масло|||
+coconutcream|Кокосовые сливки|||
+smokedchicken|Копчёная куриная грудка|||
+smokedtuna|Копчёный тунец||Рыба|
+brownsugar|Коричневый сахар|||
+coffee|Кофе|||
+crabsticks|Крабовые палочки||Рыба,Морепродукты,Яйца,Соя|
+redwine|Красное вино|||
+redonion|Красный лук|||
+turkeywings|Крылья индейки|||
+sesameoil|Кунжутное масло||Кунжут|
+chickenliver|Куриная печень|||
+chickenthigh|Куриное бедро|||
+lime|Лайм|||
+levain|Левен||Глютен|
+ice|Лёд|||
+lasagne|Листы лазаньи||Глютен,Яйца|
+salmon|Лосось||Рыба|
+leek|Лук-порей|||;лук+порей
+onionjam|Луковый мармелад||Молоко|
+poppy|Мак пищевой|||
+raspberry|Малина|||
+mango|Манго|||
+pickledonion|Маринованный красный лук|||
+matsoni|Мацони||Молоко|
+almonds|Миндаль||Орехи|
+miso|Мисо-паста||Соя,Глютен|мисо
+olivebrine|Оливковый рассол|||
+orzo|Орзо||Глютен|орзо
+breadcrumbs|Панировочные сухари||Глютен|
+passata|Пассата|||
+romano|Перец романо|||
+shortbread|Песочное печенье||Глютен,Молоко,Яйца|
+pesto|Песто||Молоко,Орехи|песто
+parsley|Петрушка|||
+meltcheese|Плавленый сыр||Молоко|
+protein|Протеин||Молоко,Соя|протеин
+ricotta|Рикотта||Молоко|
+rosemary|Розмарин|||
+roti|Роти||Глютен|
+ladyfingers|Савоярди||Глютен,Яйца,Молоко|
+icingsugar|Сахарная пудра|||
+lightbeer|Светлое пиво||Глютен|
+darkbeer|Тёмное пиво||Глютен|
+flax|Семена льна|||
+chia|Семена чиа|||
+saltedsalmon|Слабосолёный лосось||Рыба|
+sweetchili|Сладкий чили|||
+puffpastry|Слоёное тесто||Глютен,Молоко|;слоен+тест
+soda|Сода|||
+driedraspberry|Сублимированная малина|||
+suluguni|Сулугуни||Молоко|
+vermouth|Сухой вермут|||
+driedcranberry|Сушёная клюква|||
+atlanticsalmon|Сёмга||Рыба|
+tahini|Тахини||Кунжут|
+teriyaki|Терияки||Соя,Глютен|терияки
+tonic|Тоник|||
+tortilla|Тортилья||Глютен|
+pumpkinseeds|Тыквенные семечки|||
+dill|Укроп|||
+pollock|Филе минтая||Рыба|
+mackerel|Филе скумбрии||Рыба|
+cod|Филе трески||Рыба|
+tunafillet|Филе тунца||Рыба|
+hake|Филе хека||Рыба|
+pistachio|Фисташки||Орехи|
+trout|Форель||Рыба|
+hazelnut|Фундук||Орехи|
+jalapeno|Халапеньо|||
+wholeflour|Цельнозерновая мука||Глютен|
+sriracha|Шрирача|||`;
+ // Продукты рецептов без своих слов: фразу «укроп» холодильник понимает как зелень, а зелень подходит к укропу (список kind).
+ const silent=[];
  const dict={},singles=[],pairs=[];
  table.trim().split('\n').forEach(line=>{
   const [id,name,groups,allergen,words]=line.split('|'),[one,two]=(words||'').split(';');
+  if(!words)silent.push(id);
   dict[id]={name,groups:groups.split(' ').filter(Boolean),allergens:(allergen||'').split(',').filter(Boolean)};
   (one||'').split(' ').filter(Boolean).forEach(w=>singles.push(w.endsWith('=')?{w:w.slice(0,-1),full:true,id}:{w,id}));
   (two||'').split(' ').filter(Boolean).forEach(p=>pairs.push({p:p.split('+'),id}));
@@ -134,7 +248,7 @@ water|Вода|base||вода= воды= воду=`;
  singles.sort((a,b)=>b.w.length-a.w.length);
 
  // Более точный продукт подходит туда, где нужен общий: пармезан — это сыр.
- const kind={sesame:['seeds'],parmesan:['cheese'],mozzarella:['cheese'],redfish:['fish'],whitefish:['fish'],turkey:['mince'],oil:['vegoil'],vegoil:['oil'],chicken:['meat'],turkeyfillet:['meat'],beef:['meat'],pork:['meat']};
+ const kind={heavycream:['cream'],basil:['herbs'],whitechoc:['darkchoc'],brioche:['bread'],lingonberry:['berries'],brothcube:['broth'],turkeyham:['ham'],cherry:['berries'],beefmince:['mince'],blueberry:['berries'],cannedsalmon:['redfish', 'fish'],cookedchicken:['chicken'],pomegranate:['fruit'],walnuts:['nuts'],springonion:['herbs'],raisins:['dried'],figs:['fruit'],cashew:['nuts'],kiwi:['fruit'],cilantro:['herbs'],strawberry:['berries'],coconutoil:['vegoil'],coconutcream:['coconut'],smokedchicken:['chicken'],smokedtuna:['tuna', 'fish'],brownsugar:['sugar'],redonion:['onion'],turkeywings:['turkeyfillet'],chickenliver:['liver'],chickenthigh:['chicken'],lime:['lemon'],salmon:['redfish', 'fish'],poppy:['seeds'],raspberry:['berries'],mango:['fruit'],matsoni:['yogurt'],almonds:['nuts'],orzo:['pasta'],passata:['cannedtomato'],romano:['pepper'],shortbread:['cookies'],parsley:['herbs'],meltcheese:['creamcheese'],ricotta:['creamcheese'],rosemary:['herbs'],roti:['lavash'],ladyfingers:['cookies'],icingsugar:['sugar'],flax:['seeds'],chia:['seeds'],saltedsalmon:['redfish', 'fish'],soda:['powder'],driedraspberry:['berries'],suluguni:['cheese'],driedcranberry:['dried'],atlanticsalmon:['redfish', 'fish'],tahini:['sesame'],tortilla:['lavash'],pumpkinseeds:['seeds'],dill:['herbs'],pollock:['whitefish', 'fish'],mackerel:['fish'],cod:['whitefish', 'fish'],tunafillet:['fish'],hake:['whitefish', 'fish'],pistachio:['nuts'],trout:['redfish', 'fish'],hazelnut:['nuts'],wholeflour:['flour'],sesame:['seeds'],parmesan:['cheese'],mozzarella:['cheese'],redfish:['fish'],whitefish:['fish'],turkey:['mince'],oil:['vegoil'],vegoil:['oil'],chicken:['meat'],turkeyfillet:['meat'],beef:['meat'],pork:['meat']};
  // Что портится быстрее, то предлагаем раньше: зелень, потом свежее мясо и рыба, потом молочное.
  const perish=id=>{const g=dict[id]?.groups||[];return g.includes('canned')?0:g.some(x=>['green','herb'].includes(x))||id==='berries'?4:g.some(x=>['meat','fish','mince'].includes(x))?3:g.some(x=>['yogurt','curd','milk','fresh'].includes(x))||id==='mushroom'?2:g.some(x=>['grain','pasta','oats','legume','nuts'].includes(x))?0:1;};
  // «Не люблю сыр» убирает и пармезан, «не люблю индейку» — и филе, и фарш.
@@ -270,5 +384,5 @@ water|Вода|base||вода= воды= воду=`;
    return {...t,picks};
   }).filter(Boolean).sort((a,b)=>b.picks.length-a.picks.length||a.time-b.time);
  }
- return {dict,read,check,match,basics,name:id=>dict[id]?.name||id,allergens:id=>dict[id]?.allergens||[],covers,perish};
+ return {dict,silent,read,check,match,basics,name:id=>dict[id]?.name||id,allergens:id=>dict[id]?.allergens||[],covers,perish};
 })();
