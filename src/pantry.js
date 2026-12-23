@@ -7,7 +7,7 @@ globalThis.MNPantry=(()=>{
  const table=`
 egg|Яйца|protein quick|Яйца|яйц яиц яичк яйк
 milk|Молоко|milk|Молоко|молок молочк
-plantmilk|Растительное молоко|milk||;овсян+молок миндальн+молок соев+молок растительн+молок
+plantmilk|Растительное молоко|milk|Соя,Орехи,Глютен|;овсян+молок миндальн+молок соев+молок растительн+молок
 coconut|Кокосовое молоко|||;кокосов+молок кокосов+сливк кокосов+сливок
 condensed|Сгущёнка||Молоко|сгущен
 cream|Сливки||Молоко|сливк сливок
@@ -36,10 +36,10 @@ ham|Ветчина|ready||ветчин бекон буженин карбона�
 sausage|Колбаса и сосиски|ready||колбас сосиск сосисок сардельк
 redfish|Красная рыба|fish protein roast|Рыба|лосос семг форел горбуш кета= кету= кеты=;красн+рыб
 whitefish|Белая рыба|fish protein roast|Рыба|треск минта хек пикш судак дорад сибас тилапи камбал;бел+рыб
-fish|Рыба|fish protein roast|Рыба|рыб скумбри
+fish|Рыба|fish protein roast|Рыба|рыб скумбри анчоус шпрот сардин
 herring|Селёдка||Рыба|сельд селедк
 tuna|Тунец в банке|protein canned|Рыба|тунец тунц
-shrimp|Креветки|protein|Морепродукты|креветк креветок кальмар мидии мидий морепродукт
+shrimp|Креветки|protein|Морепродукты|креветк креветок кальмар мидии мидий морепродукт краб осьмин гребешк
 tofu|Тофу|protein|Соя|тофу
 potato|Картофель|veg roast soup||картоф картош
 carrot|Морковь|veg soup roast fry||морков
@@ -87,14 +87,15 @@ lavash|Лаваш|wrap|Глютен|лаваш тортиль лепешк пи�
 riceflour|Рисовая мука|||;рисов+мук
 oatflour|Овсяная мука||Глютен|;овсян+мук
 chickpea|Нут|legume protein||нут= нута= нутом=
-hummus|Хумус|||хумус
+hummus|Хумус||Кунжут|хумус
 lentil|Чечевица|legume||чечевиц
 beans|Фасоль|legume protein canned||фасол
 drypeas|Горох|||горох
 peanuts|Арахис|nuts|Арахис|арахис
-peanutbutter|Арахисовая паста||Арахис|урбеч;арахисов+паст арахисов+масл
-nuts|Орехи|nuts|Орехи|орех орешк миндал кешью фундук фисташ пекан
-seeds|Семечки|nuts||семечк семечек семян кунжут чиа= лен= льна=;тыквенн+семеч семен+льн
+peanutbutter|Арахисовая паста||Арахис|;арахисов+паст арахисов+масл
+nuts|Орехи|nuts|Орехи|орех орешк миндал кешью фундук фисташ пекан макадами урбеч
+sesame|Кунжут|nuts|Кунжут|кунжут тахин
+seeds|Семечки|nuts||семечк семечек семян чиа= лен= льна=;тыквенн+семеч семен+льн
 banana|Банан|fruit||банан
 apple|Яблоки|fruit||яблок яблоч
 pear|Груша|fruit||груш
@@ -133,7 +134,7 @@ water|Вода|base||вода= воды= воду=`;
  singles.sort((a,b)=>b.w.length-a.w.length);
 
  // Более точный продукт подходит туда, где нужен общий: пармезан — это сыр.
- const kind={parmesan:['cheese'],mozzarella:['cheese'],redfish:['fish'],whitefish:['fish'],turkey:['mince'],oil:['vegoil'],vegoil:['oil'],chicken:['meat'],turkeyfillet:['meat'],beef:['meat'],pork:['meat']};
+ const kind={sesame:['seeds'],parmesan:['cheese'],mozzarella:['cheese'],redfish:['fish'],whitefish:['fish'],turkey:['mince'],oil:['vegoil'],vegoil:['oil'],chicken:['meat'],turkeyfillet:['meat'],beef:['meat'],pork:['meat']};
  // Что портится быстрее, то предлагаем раньше: зелень, потом свежее мясо и рыба, потом молочное.
  const perish=id=>{const g=dict[id]?.groups||[];return g.includes('canned')?0:g.some(x=>['green','herb'].includes(x))||id==='berries'?4:g.some(x=>['meat','fish','mince'].includes(x))?3:g.some(x=>['yogurt','curd','milk','fresh'].includes(x))||id==='mushroom'?2:g.some(x=>['grain','pasta','oats','legume','nuts'].includes(x))?0:1;};
  // «Не люблю сыр» убирает и пармезан, «не люблю индейку» — и филе, и фарш.
