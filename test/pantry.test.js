@@ -84,6 +84,9 @@ ok('основы: без яиц при аллергии',/omelet|shakshuka|syrni
 ok('основы: без муки при глютене',/syrniki|pancakes|fritters/.test(b('яйца, творог, молоко, кабачок',{blocked:id=>MNPantry.allergens(id).includes('Глютен')}))+'','false');
 ok('аллергены: орехи, рыба, морепродукты, соя, кунжут',['nuts','tuna','shrimp','soysauce','hummus','sesame','plantmilk'].map(id=>MNPantry.allergens(id).join('+')).join(),'Орехи,Рыба,Морепродукты,Глютен+Соя,Кунжут,Кунжут,Соя+Орехи+Глютен');
 ok('урбеч — это орехи, тахини — кунжут',Object.keys(MNPantry.read('урбеч, тахини').found).join(),'nuts,sesame');
+const cake=o=>MNPantry.check({id:'cake',base:8,items:[['egg',4]],...o},{pantry:{egg:1},factor:2}).missing[0].q+'';
+ok('рецепт на 8 порций, готовим 4: продуктов вдвое меньше',cake({}),'1');
+ok('кекс готовится целиком: продуктов на всю форму',cake({whole:'8 порций'}),'3');
 // Замены в рецептах пишем названиями из словаря: каждое должно узнавать само себя.
 ok('названия словаря понятны холодильнику',Object.entries(MNPantry.dict).filter(([id,p])=>id==='water'||!MNPantry.silent.includes(id)).filter(([id,p])=>!(id in MNPantry.read(p.name).found)).map(([id])=>id).join(),'');
 `${fails.join('\n')}${fails.length?'\n':''}${n-bad} из ${n} проверок прошли`;

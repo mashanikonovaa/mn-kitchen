@@ -325,10 +325,12 @@ sriracha|Шрирача|||`;
  // Что из рецепта есть дома, чем заменить, без чего обойтись и что докупить.
  // Без доступа граммовок нет (q не задано): продукт просто есть или его нет.
  function check(r,{pantry,absent=[],flex={},factor=1,isBase=()=>false,blocked=()=>false}){
-  const out={r,have:[],own:{},swap:[],skip:[],missing:[],total:0},rule=flex[r.id]||{};
+  const out={r,have:[],own:{},swap:[],skip:[],missing:[],total:0},rule=flex[r.id]||{},base=r.base||2;
+  // Кекс и лазанья готовятся только целиком, поэтому и продуктов нужно на целую форму
+  const times=r.whole?(base===1?1:Math.ceil(factor*2/base)):factor*2/base;
   r.items.forEach(([id,q])=>{
    if(id==='water')return;
-   const need=q*factor,gone=absent.includes(id);
+   const need=q*times,gone=absent.includes(id);
    if(isBase(id)&&!gone)return;
    out.total++;
    const own=gone?null:hasKind(pantry,id),left=own?pantry[own]:null;
