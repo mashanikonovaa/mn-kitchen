@@ -17,11 +17,11 @@ const known = new Set(iconSource.match(/const iconAndAliases = \{ (.*?) \};/)[1]
 const used = [...fragment.matchAll(/data-lucide="([a-z0-9-]+)"|\bicon\('([a-z0-9-]+)'\)/g)].map(m => m[1] || m[2]);
 const missing = [...new Set(used)].filter(n => !known.has(pascal(n)));
 if (missing.length) throw new Error(`Add icons to src/vendor/icons.js: ${missing.join(', ')}`);
-const title = 'Прототип MN Kitchen';
+const title = 'MN Kitchen';
 const icon = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23273413'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='19' fill='%23DFEF87'%3Emn%3C/text%3E%3C/svg%3E">`;
 const base = `<style>html,body{margin:0;background:#E0E6D8}@media(min-width:640px){html,body{background:#FFFFFF}}button,input,select,textarea{font:inherit}svg{flex-shrink:0}</style>`;
 const tail = `<script>${iconSource}lucide.createIcons({attrs:{width:20,height:20}});</script><script async src="https://telegram.org/js/telegram-web-app.js" onload="Telegram.WebApp.ready();Telegram.WebApp.expand()"></script>`;
-const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Неделя еды за 2–3 готовки, список покупок с суммой и блюда из того, что есть дома: прототип MN Kitchen."><meta name="robots" content="noindex,nofollow"><title>${title}</title>${icon}${base}</head><body>${fragment.replace(fontLink, () => `<style>${fontCss}</style>`)}${tail}</body></html>`;
+const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Неделя еды за 2–3 готовки, список покупок с суммой и блюда из того, что есть дома. MN Kitchen."><meta name="robots" content="noindex,nofollow"><title>${title}</title>${icon}${base}</head><body>${fragment.replace(fontLink, () => `<style>${fontCss}</style>`)}${tail}</body></html>`;
 // Тот же прототип для публикации как Artifact: без doctype/head, их добавит хостинг.
 const artifact = `<title>${title}</title><meta name="claude:viewport-fit-sides" content="cover">${base}${fragment}${tail}`;
 if (process.argv.includes('--check')) console.log(`Checked ${scripts.length} scripts and required markup.`);
