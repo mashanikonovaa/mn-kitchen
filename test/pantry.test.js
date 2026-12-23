@@ -49,7 +49,7 @@ let bad=0,n=0;const fails=[];
 const ok=(name,got,want)=>{n++;if(got!==want){bad++;fails.push(`${name}\n   вышло: ${got}\n   нужно: ${want}`);}};
 phrases.forEach(([t,want])=>ok(t,show(MNPantry.read(t,id=>id==='egg'?'шт':'г')),want.split(' ').filter(Boolean).sort().join(' ')));
 
-// Подбор. У рецепта семь продуктов, дома пять — случай из вопроса Маши.
+// Подбор. У рецепта семь продуктов, дома пять.
 const R=[
  {id:'seven',time:30,items:[['pasta',200],['chicken',300],['mushroom',200],['onion',80],['garlic',5],['cream',150],['parmesan',30],['oil',15],['water',100]]},
  {id:'long',time:60,items:[['chicken',1],['onion',1],['garlic',1],['mushroom',1],['beef',1],['rice',1],['beet',1],['celery',1]]},
